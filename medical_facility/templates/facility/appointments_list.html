@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+    {% for appointment in page_obj %}
+        <p>Врач: {{ appointment.doctor }}</p> 
+        <p>Пациент: {{ appointment.patient }}</p>
+        <p>Дата и время: {{ appointment.date_time }} </p>
+        <p>Место: {{ appointment.location }} </p>
+        <p>Диагноз: {{ appointment.diagnosis }} </p>
+        <p><a href="{% url 'facility:appointment_detail' appointment.id %}">Получить справку</a></p>
+        {% if not forloop.last %}
+            <hr>
+        {% endif %}
+    {% endfor %}
+{% endblock %}

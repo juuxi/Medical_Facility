@@ -17,7 +17,7 @@ class Patients(models.Model):
 
 
 class Medications(models.Model):
-    name = models.TextField(),
+    name = models.TextField(default="Name")
     usage_method = models.TextField(default="Method")
     description = models.TextField(default="Descr")
     side_effects = models.TextField(default="Side")
@@ -41,13 +41,13 @@ class Symptoms(models.Model):
 
 
 class Appointments(models.Model):
-    patient_id = models.ForeignKey(
+    patient = models.ForeignKey(
         Patients,
         default=1,
         on_delete=models.CASCADE,
         verbose_name="Пациент",
     )
-    doctor_id = models.ForeignKey(
+    doctor = models.ForeignKey(
         Doctors,
         null=True,
         on_delete=models.SET_NULL,
@@ -61,13 +61,13 @@ class Appointments(models.Model):
         default="Кабинет 1",
         verbose_name="Место",
     )
-    symptom_id = models.ManyToManyField(
+    symptom = models.ManyToManyField(
         Symptoms,
         null=True,
         verbose_name="Симптом",
     )
-    diagnosis = models.TextField(),
-    prescription_id = models.ManyToManyField(
+    diagnosis = models.TextField(default="Грипп", verbose_name="Диагноз")
+    prescription = models.ManyToManyField(
         Prescriptions,
         null=True,
         verbose_name="Предписание",

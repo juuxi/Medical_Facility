@@ -15,6 +15,42 @@
               Добавить прием
             </a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'facility:doctor' %} active {% endif %}"
+              href="{% url 'facility:doctor' %}">
+              Добавить врача
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'facility:patient' %} active {% endif %}"
+              href="{% url 'facility:patient' %}">
+              Добавить пациента
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'facility:medication' %} active {% endif %}"
+              href="{% url 'facility:medication' %}">
+              Добавить лекарство
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'facility:prescription' %} active {% endif %}"
+              href="{% url 'facility:prescription' %}">
+              Добавить предписание
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'facility:symptom' %} active {% endif %}"
+              href="{% url 'facility:symptom' %}">
+              Добавить симптом
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'facility:view_appointments' %} active {% endif %}"
+              href="{% url 'facility:view_appointments' %}">
+              Все приемы
+            </a>
+          </li>
         </ul>
       {% endwith %}
     </div>

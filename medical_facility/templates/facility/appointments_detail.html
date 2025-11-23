@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+    <div class="card col-6">
+        <div class="card-header">
+            <p>Справка №{{ appointments.id }}</p>
+        </div>
+        <div class="card-body">
+            <p><strong>ФИО пациента:</strong> {{ appointments.patient }}</p>
+            <p><strong>Место:</strong> {{ appointments.location }} </p>
+            <p><strong>Диагноз:</strong> {{ appointments.diagnosis }} </p>
+            <p>
+                <strong>Рекомендации: </strong>
+                {% for prescription in prescriptions %}
+                    {{ prescription }}{% if not forloop.last %}, {% endif %} 
+                {% endfor %}
+            </p>
+            <p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span><strong>Дата и время:</strong> {{ appointments.date_time|date:"d.m.Y H:i" }}</span>
+                    <span><strong>Врач:</strong> {{ appointments.doctor|default:"Не указан" }}</span>
+                </div>
+            </p>
+        </div>
+    </div>
+{% endblock %}

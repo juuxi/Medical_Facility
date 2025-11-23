@@ -9,4 +9,5 @@ class AppointmentForm(forms.ModelForm):
         fields = '__all__'
         widgets = {
             'location': forms.Textarea(attrs={"rows":2, "cols":20}),
+            'diagnosis': forms.Textarea(attrs={"rows":1, "cols":20}),
         }

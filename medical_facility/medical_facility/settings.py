@@ -79,9 +79,9 @@ WSGI_APPLICATION = 'medical_facility.wsgi.application'
 DATABASES = {
    'default': {
        'ENGINE': 'django.db.backends.postgresql',
-       'NAME': '***',
-       'USER': '***',
-       'PASSWORD': '***',
+       'NAME': 'Medical_facility',
+       'USER': 'postgres',
+       'PASSWORD': '111',
        'HOST': 'localhost',
        'PORT': '5432',
    }
